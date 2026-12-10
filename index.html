@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التحقق من تصريح أجير</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #f4f5f7;
+            color: #1e293b;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ১. উপরের হেডার (১ নং ছবির মতো) */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background-color: #ffffff;
+        }
+
+        .ajeer-header-logo {
+            height: 36px;
+            width: auto;
+        }
+
+        .hrsd-header-logo {
+            height: 40px;
+            width: auto;
+        }
+
+        /* হেডারের নিচের হালকা ধূসর বার */
+        .top-divider-bar {
+            height: 14px;
+            background-color: #f0f1f3;
+            width: 100%;
+        }
+
+        /* ২. মূল কন্টেন্ট এরিয়া */
+        .main-content {
+            padding: 16px 14px 30px;
+            background-color: #f8f9fa;
+        }
+
+        /* উপরের টাইটেল ও স্ট্যাটাস বক্স (১ নং ছবির হুবহু ডিজাইন) */
+        .header-status-box {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            margin-bottom: 18px;
+        }
+
+        .box-logos-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 16px;
+            border-bottom: 1px solid #d1d5db;
+        }
+
+        .box-logos-row img.ajeer-mid {
+            height: 54px;
+            width: auto;
+        }
+
+        .box-logos-row img.hrsd-mid {
+            height: 52px;
+            width: auto;
+        }
+
+        .box-title-row {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #d1d5db;
+        }
+
+        .box-title-row h1 {
+            font-size: 21px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .box-status-active {
+            padding: 14px 16px;
+            text-align: center;
+            border-bottom: 1px solid #d1d5db;
+        }
+
+        .box-status-active span {
+            font-size: 17px;
+            font-weight: 700;
+            color: #197a43;
+        }
+
+        .box-status-sub {
+            padding: 14px 16px;
+            text-align: center;
+            background-color: #fafafa;
+        }
+
+        .box-status-sub p {
+            font-size: 14px;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        /* তথ্যের কার্ডসমূহ */
+        .details-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 18px 16px;
+        }
+
+        .info-section {
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0b4f32;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-heading::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background-color: #198754;
+            border-radius: 2px;
+        }
+
+        .info-item {
+            margin-bottom: 14px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #111827;
+            word-break: break-word;
+        }
+
+        .ltr-text {
+            direction: ltr;
+            display: inline-block;
+            text-align: right;
+        }
+
+        /* ৩. ফুটার সেকশন (৩ নং ছবির হুবহু ডিজাইন) */
+        .footer {
+            background-color: #ffffff;
+            color: #4b5563;
+            padding: 28px 20px 40px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .footer-links-group {
+            margin-bottom: 24px;
+            text-align: right;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* সোশ্যাল ও কন্টাক্ট আইকন (X, Telegram, Phone) */
+        .contact-icons {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .contact-icons a {
+            color: #1e293b;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ফুটারের লোগো গ্রিড (ডান ও বাম কলাম) */
+        .footer-logos-grid {
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ডান পাশের কলাম (৩টি লোগো উপরে নিচে) */
+        .footer-col-right {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            padding-left: 12px;
+            border-left: 1px solid #e5e7eb;
+        }
+
+        .footer-col-right img.hrsd-f {
+            max-height: 44px;
+            width: auto;
+        }
+
+        .footer-col-right img.takamol-f {
+            max-height: 40px;
+            width: auto;
+        }
+
+        .footer-col-right img.tamkeen-f {
+            max-height: 30px;
+            width: auto;
+        }
+
+        /* বাম পাশের কলাম (DGA লোগো মাঝখানে) */
+        .footer-col-left {
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-right: 12px;
+        }
+
+        .footer-col-left img.dga-f {
+            max-height: 42px;
+            width: auto;
+        }
+
+        /* ৪. স্থির সবুজ ফ্লোটিং বাটন */
+        .floating-chat-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 54px;
+            height: 54px;
+            z-index: 9999;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0b5d1e;
+            transition: transform 0.2s ease;
+        }
+
+        .floating-chat-btn:active {
+            transform: scale(0.95);
+        }
+
+        .floating-chat-btn img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- উপরের হেডার (১ নং ছবির মতো) -->
+    <header class="top-header">
+        <!-- ডানদিকে Ajeer লোগো -->
+        <img src="ajeer-logo.png" alt="Ajeer" class="ajeer-header-logo">
+        <!-- বামদিকে HRSD লোগো -->
+        <img src="human-resource-logo.png" alt="الموارد البشرية والتنمية الاجتماعية" class="hrsd-header-logo">
+    </header>
+
+    <div class="top-divider-bar"></div>
+
+    <!-- মূল কন্টেন্ট -->
+    <main class="main-content">
+
+        <!-- উপরের বক্স অংশ (১ নং ছবির মতো) -->
+        <div class="header-status-box">
+            <div class="box-logos-row">
+                <img src="ajeer-logo.png" alt="Ajeer" class="ajeer-mid">
+                <img src="human-resource-logo.png" alt="الموارد البشرية والتنمية الاجتماعية" class="hrsd-mid">
+            </div>
+            <div class="box-title-row">
+                <h1>التحقق من تصريح أجير</h1>
+            </div>
+            <div class="box-status-active">
+                <span>ساري / فعال</span>
+            </div>
+            <div class="box-status-sub">
+                <p>تم التحقق من التصريح بنجاح</p>
+            </div>
+        </div>
+
+        <!-- নিচের তথ্যের কার্ড -->
+        <div class="details-card">
+            <!-- সেকশন ১: بيانات التصريح -->
+            <div class="info-section">
+                <h2 class="section-heading">بيانات التصريح</h2>
+                
+                <div class="info-item">
+                    <div class="info-label">رقم التصريح</div>
+                    <div class="info-value ltr-text">TQ62587458</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">نوع التصريح</div>
+                    <div class="info-value">تصريح أجير - تعاقد أجير</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">تاريخ بداية التصريح</div>
+                    <div class="info-value ltr-text">2026-12-10</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">تاريخ نهاية التصريح</div>
+                    <div class="info-value ltr-text">2027-12-09</div>
+                </div>
+            </div>
+
+            <!-- সেকশন ২: بيانات العامل -->
+            <div class="info-section">
+                <h2 class="section-heading">بيانات العامل</h2>
+
+                <div class="info-item">
+                    <div class="info-label">اسم العامل</div>
+                    <div class="info-value ltr-text">MD SORIF<br> </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">رقم الهوية / الإقامة</div>
+                    <div class="info-value ltr-text">2630599013</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">بنجلاديشية</div>
+                    <div class="info-value">باكستاني</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">المهنة</div>
+                    <div class="info-value">عامل تحميل وتنزيل</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">بنجلاديش</div>
+                    <div class="info-value">-</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">تاريخ الميلاد</div>
+                    <div class="info-value ltr-text">05/05/2001</div>
+                </div>
+            </div>
+
+            <!-- সেকশন ৩: بيانات المنشأة -->
+            <div class="info-section">
+                <h2 class="section-heading">بيانات المنشأة</h2>
+
+                <div class="info-item">
+                    <div class="info-label">رقم المنشأة</div>
+                    <div class="info-value ltr-text">7013588616</div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-label">اسم المنشأة</div>
+                    <div class="info-value">مؤسسة سهول المملكة للمقاولات</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- নিচের ফুটার (৩ নং ছবির মতো) -->
+    <footer class="footer">
+        <div class="footer-links-group">
+            <div class="footer-title">الدعم</div>
+            <ul class="footer-links">
+                <li><a href="#">الدعم و المساعدة</a></li>
+                <li><a href="#">الأسئلة الشائعة</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links-group">
+            <div class="footer-title">الشروط و الخصوصية</div>
+            <ul class="footer-links">
+                <li><a href="#">الشروط والأحكام</a></li>
+                <li><a href="#">سياسة الخصوصية</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links-group">
+            <div class="footer-title">تواصل معنا</div>
+            <div class="contact-icons">
+                <!-- X Icon -->
+                <a href="#" aria-label="X">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+                <!-- Paper Plane / Telegram Icon -->
+                <a href="#" aria-label="Telegram">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                    </svg>
+                </a>
+                <!-- Phone Icon -->
+                <a href="#" aria-label="Phone">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- ফুটারের লোগোসমূহ (ডান ও বাম কলাম) -->
+        <div class="footer-logos-grid">
+            <!-- ডান কলাম: ৩টি লোগো উপরে নিচে -->
+            <div class="footer-col-right">
+                <img src="human-resource-logo.png" alt="الموارد البشرية والتنمية الاجتماعية" class="hrsd-f">
+                <img src="takamol-logo.png" alt="Takamol" class="takamol-f">
+                <img src="tamkeen-technologies-logo.png" alt="Tamkeen Technologies" class="tamkeen-f">
+            </div>
+            <!-- বাম কলাম: DGA লোগো -->
+            <div class="footer-col-left">
+                <img src="digital-government-authority-logo.png" alt="Digital Government Authority" class="dga-f">
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- সবুজ স্থির আইকন (পরবর্তীতে href="#" এর জায়গায় আপনার লিংক বসাবেন) -->
+<a href="#" class="floating-chat-btn" title="تواصل معنا">
+    <img src="green-button.png" alt="Chat Support">
+</a>
+
+</body>
+</html>
